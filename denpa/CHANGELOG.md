@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.71.2.1
+
+- Denpa を 2.70.4 から 2.71.2 に更新（[上流のリリースノート](https://github.com/danything/denpa/releases/tag/v2.71.2)）。
+
 ## 2.70.4.1
 
 - Denpa を 2.69.0 から 2.70.4 に更新（[上流のリリースノート](https://github.com/danything/denpa/releases/tag/v2.70.4)）。
