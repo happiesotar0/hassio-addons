@@ -1,1 +1,1 @@
-FROM ghcr.io/danything/denpa-aio:2.70.4
+FROM ghcr.io/danything/denpa-aio:2.71.2
