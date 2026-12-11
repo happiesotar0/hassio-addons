@@ -1,0 +1,7 @@
+configuration:
+  allowed_hosts:
+    name: Additional allowed hostnames
+    description: >-
+      Add one Tailscale or custom hostname per entry
+      (for example homeassistant.tail1234.ts.net), without https://, a port, or a path.
+      Restart the app after saving. An empty list keeps the existing allowed hosts.
