@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.76.0.1
+
+- Denpa を 2.75.0 から 2.76.0 に更新（[上流のリリースノート](https://github.com/danything/denpa/releases/tag/v2.76.0)）。
+- 構成タブに「追加で許可するホスト名」(`allowed_hosts`) を追加。Tailscale や独自ドメインの名前を保存・再起動で反映でき、GitHub の編集やイメージの再ビルドは不要。
+- 既存の Nabu Casa の許可を保ち、起動時に Home Assistant の構成を上流の起動処理へ渡す。日本語・英語の説明を追加。
+
 ## 2.75.0.1
 
 - Denpa を 2.72.0 から 2.75.0 に更新（[上流のリリースノート](https://github.com/danything/denpa/releases/tag/v2.75.0)）。

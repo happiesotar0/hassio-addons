@@ -1,5 +1,5 @@
 name: denpa
-version: "2.75.0.1"
+version: "2.76.0.1"
 slug: denpa
 description: "danything/denpa。PX4の同一シリアル筐体にも対応。BS/CS標準局を自動登録。EDCBやmirakcと同時にUSBは開かない。"
 url: https://github.com/danything/denpa
@@ -41,3 +41,8 @@ ingress: true
 ingress_port: 3000
 panel_icon: mdi:television-classic
 panel_title: denpa
+options:
+  allowed_hosts: []
+schema:
+  allowed_hosts:
+    - str

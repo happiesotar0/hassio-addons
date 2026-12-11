@@ -1,0 +1,7 @@
+configuration:
+  allowed_hosts:
+    name: 追加で許可するホスト名
+    description: >-
+      Tailscale や独自ドメインのホスト名を1件ずつ追加します
+      (例 homeassistant.tail1234.ts.net)。https://・ポート番号・パスは付けません。
+      保存後にアプリを再起動してください。空なら従来の許可だけを使います。
