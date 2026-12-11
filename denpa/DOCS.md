@@ -51,7 +51,27 @@
 - Ingress の接続元は HA Supervisor（`172.30.32.2`）だけを信頼プロキシとして扱い、転送された実クライアントIPを上記ネットワーク許可範囲と照合する。
 - **接続先名の検査**: IP アドレス直書き、`localhost`、ドットのない名前、`.local` / `.lan` / `.home.arpa` / `.internal` / `.localhost` の名前は許可対象となる。アドオン 2.17.1.2 以降は `ALLOWED_HOSTS=.ui.nabu.casa` を設定し、Nabu Casa の標準 URL からの Ingress アクセスにも対応する。Ingress は元の Host 名を引き継ぐ。
 - **許可する名前の範囲**: 上流の先頭ドット指定は、そのドメイン自体と全階層のサブドメインを許可する。`.ui.nabu.casa` は自宅の1ホストだけに限定する指定ではなく、同ドメイン配下を許可する。`*` や `*.ui.nabu.casa` というグロブ形式は使えない。名前の許可とは別に、接続元ネットワークの検査も引き続き行う。
-- **独自ドメイン・Tailscale の名前**: Nabu Casa に独自ドメインを割り当てている場合や `.ts.net` 名で開く場合、その名前は上記設定には含まれない。現行アドオンには `ALLOWED_HOSTS` の追加設定欄がないため、Nabu Casa の標準 URL、IP アドレス、`.local` 名を使う。詳しくは [上流の認証ドキュメント](https://github.com/danything/denpa/blob/v2.17.1/docs/auth.md) を参照。
+- **独自ドメイン・Tailscale の名前**: Home Assistant の構成タブの「追加で許可するホスト名」(`allowed_hosts`) に登録する。保存してアドオンを再起動すれば反映され、名前を追加するたびに GitHub を編集したりイメージを再ビルドしたりする必要はない。詳しくは次の手順と[上流の認証ドキュメント](https://github.com/danything/denpa/blob/v2.76.0/docs/auth.md)を参照。
+
+### 許可するホスト名を追加する
+
+Home Assistant の「設定 → アプリ → denpa → 構成」で「追加で許可するホスト名」にホスト名を1件ずつ追加し、保存後に denpa を再起動する。YAML で編集する場合の例:
+
+```yaml
+allowed_hosts:
+  - homeassistant.tail1234.ts.net
+  - denpa.example.com
+```
+
+- `https://`、ポート番号 (`:3000` など)、パスは付けず、利用するホスト名だけを書く。
+- 空のリスト (`allowed_hosts: []`) と、設定項目のない旧版からの更新は、従来の許可だけを使う。既存の Nabu Casa (`.ui.nabu.casa`) の許可は追加設定で置き換えない。
+- 1つのホスト名を指定すればその名前だけを追加する。先頭にドットを付けると、そのドメインと配下全部を許可する。Tailscale は自分のホスト名か自分の tailnet の範囲に絞り、`.ts.net` 全体や `*` は指定しない。
+- 許可を取り消すときはリストから削除して保存・再起動する。設定は Home Assistant が保持し、アドオンの更新後も引き継ぐ。
+- 追加するのはホスト名の許可だけで、接続元ネットワークと信頼するプロキシの設定は従来どおり。`allowed_hosts` に登録しても HTTPS 自体は有効にならない。Safari で HTTP の制限を避けて MPEG-2 を使う場合は、Tailscale Serve などで用意した HTTPS の URL を開き、再生の設定で MPEG-2 を選ぶ。
+
+構成は起動時に `/data/options.json` から読み、既存の `ALLOWED_HOSTS` に追加して上流の起動処理へ渡す。JSON やホスト名が不正な場合は起動を止め、ログへエラーを出す。
+
+開発時の設定読み込みテスト: `node --test denpa/tests/options.test.mjs` (リポジトリのルートから実行)。
 
 ## 使い方
 
